@@ -117,7 +117,7 @@ Example output:
 ]
 ```
 
-## Sign transaction
+## Sign transaction (web3FromAddress)
 
 ```
 let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
@@ -125,6 +125,18 @@ let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
 let alice = await web3FromAddress(ALICE)
 
 api.setSigner(alice.signer)
+
+await api.tx.system.remark("Hello").signAndSend(ALICE)
+```
+
+## Sign transaction (web3FromSource)
+
+```
+let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
+
+let polkadotJS = await web3FromSource("polkadot-js")
+
+api.setSigner(polkadotJS.signer)
 
 await api.tx.system.remark("Hello").signAndSend(ALICE)
 ```

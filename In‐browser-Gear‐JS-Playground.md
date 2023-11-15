@@ -117,7 +117,7 @@ Example output:
 ]
 ```
 
-## Get signer from wallet
+## Get signer from wallet identifier (aka "source")
 
 ```
 let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';

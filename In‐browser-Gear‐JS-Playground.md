@@ -4,7 +4,7 @@ The in-browser playground is based on the Polkadot.js Apps implementation with t
 import { web3Enable, isWeb3Injected, web3Accounts, web3FromAddress, web3FromSource } from "@polkadot/extension-dapp";
 ```
 
-Although these functions are not part of the @gear-js/api package, but they are essential if your app needs to connect with an external wallet and sign transactions. Therefore, their usage will be covered here too.
+Although these functions are not part of the @gear-js/api package, but they are essential if your app needs to connect with an external wallet and sign transactions, especially without relying on any third-party framework. Therefore, their usage will be covered here too.
 
 Docs for the imports can be found at https://polkadot.js.org/docs/extension/
 

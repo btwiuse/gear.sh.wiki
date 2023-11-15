@@ -4,6 +4,8 @@ The in-browser playground is based on the Polkadot.js Apps implementation with t
 import { web3Enable, isWeb3Injected, web3Accounts, web3FromAddress } from "@polkadot/extension-dapp";
 ```
 
+[docs](https://polkadot.js.org/docs/extension/)
+
 Visit https://gear.sh/#/ts to give it a try:
 
 ## Get a list of connected wallets

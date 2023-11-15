@@ -11,7 +11,7 @@ Visit https://gear.sh/#/ts to give it a try:
 ## Get a list of connected wallets
 
 ```
-const wallets = await web3Enable("Gear Shell")
+let wallets = await web3Enable("Gear Shell")
 
 console.log(JSON.stringify(wallets, null, "  "))
 ```

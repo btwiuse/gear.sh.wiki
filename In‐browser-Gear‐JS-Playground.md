@@ -148,9 +148,9 @@ Example output:
 ]
 ```
 
-## Get signer from wallet identifier (aka "source")
+## Get signer from wallet identifier
 
-`web3FromSource` takes a wallet identifier, and returns an [`InjectedExtension`](https://github.com/polkadot-js/extension/blob/master/packages/extension-inject/src/types.ts) object from it
+`web3FromSource` takes a wallet identifier (aka "source"), and returns an [`InjectedExtension`](https://github.com/polkadot-js/extension/blob/master/packages/extension-inject/src/types.ts) object from it
 
 ```
 let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';

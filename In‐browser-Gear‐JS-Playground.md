@@ -10,6 +10,24 @@ Visit https://gear.sh/#/ts to give it a try:
 
 ## List wallets
 
+`web3Enable` initiates connection to all supported wallets and returns all connected wallets.
+
+Currently these wallets are supported:
+
+- Polkadot.js Extension
+- SubWallet
+- Talisman
+- Polymesh
+- ...
+
+In a real project, it is necessary to call it once before calling any of these functions:
+
+- `web3Accounts`
+- `web3FromAddress`
+- `web3FromSource`
+
+However, in the in-browser playground that is optional unless you want to know how many wallets are connected and get some information, for example, the wallet identifier via the `name` field
+
 ```
 let wallets = await web3Enable("Gear Shell")
 
@@ -42,6 +60,19 @@ Example output:
 ```
 
 ## List accounts
+
+`web3Accounts` returns all accounts from connected wallets.
+
+Each account has the `address` field along with some metadata attached under `meta`.
+
+`meta.source` is identifier of the wallet which includes the account.
+
+`type` indicates the cryptographic signature scheme of the account. Possible values are:
+
+- sr25519
+- ed25519
+- ethereum
+- ecdsa
 
 ```
 let accounts = await web3Accounts()
@@ -119,6 +150,8 @@ Example output:
 
 ## Get signer from wallet identifier (aka "source")
 
+`web3FromSource` takes a wallet identifier, and returns an [`InjectedExtension`](https://github.com/polkadot-js/extension/blob/master/packages/extension-inject/src/types.ts) object from it
+
 ```
 let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
 
@@ -131,6 +164,8 @@ await api.tx.system.remark("Hello").signAndSend(ALICE)
 
 
 ## Get signer from address
+
+`web3FromSource` takes an address, and returns an [`InjectedExtension`](https://github.com/polkadot-js/extension/blob/master/packages/extension-inject/src/types.ts) object from it
 
 ```
 let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';

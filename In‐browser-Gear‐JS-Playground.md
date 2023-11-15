@@ -8,7 +8,7 @@ Docs for the imports can be found at https://polkadot.js.org/docs/extension/
 
 Visit https://gear.sh/#/ts to give it a try:
 
-## Get a list of connected wallets
+## List wallets
 
 ```
 let wallets = await web3Enable("Gear Shell")
@@ -41,7 +41,7 @@ Example output:
 ]
 ```
 
-## Get a list of connected wallets
+## List accounts
 
 ```
 let accounts = await web3Accounts()
@@ -117,19 +117,7 @@ Example output:
 ]
 ```
 
-## Sign transaction (web3FromAddress)
-
-```
-let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
-
-let alice = await web3FromAddress(ALICE)
-
-api.setSigner(alice.signer)
-
-await api.tx.system.remark("Hello").signAndSend(ALICE)
-```
-
-## Sign transaction (web3FromSource)
+## Get signer from wallet
 
 ```
 let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
@@ -137,6 +125,19 @@ let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
 let polkadotJS = await web3FromSource("polkadot-js")
 
 api.setSigner(polkadotJS.signer)
+
+await api.tx.system.remark("Hello").signAndSend(ALICE)
+```
+
+
+## Get signer from address
+
+```
+let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
+
+let alice = await web3FromAddress(ALICE)
+
+api.setSigner(alice.signer)
 
 await api.tx.system.remark("Hello").signAndSend(ALICE)
 ```

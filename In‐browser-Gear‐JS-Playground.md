@@ -217,3 +217,27 @@ let tx = api.tx.system.remark("Hello");
 
 await tx.signAndSend(ALICE);
 ```
+
+## Fetch API
+
+The playground also allows you to [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) remote resources. 
+
+```
+let resp = await fetch("https://varajson.deno.dev/api.query.system.number.json")
+
+let varaBlockHeight = await resp.json()
+
+console.log(varaBlockHeight)
+```
+
+You'll likely encounter cross origin errors with it if the remote url doesn't allow `*` origin, but https://github.com/justjavac/deno_deploy_cors_proxy is your friend
+
+Here is an example of fetching the content of a remote web page while bypassing the cors restriction
+
+```
+let resp = await fetch("https://no-cors.deno.dev/https://example.com")
+
+let exampleHtml = await resp.text()
+
+console.log(exampleHtml)
+```

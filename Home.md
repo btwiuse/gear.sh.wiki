@@ -17,3 +17,11 @@ Gear Shell implements two ways to execute code snippets
 
 ## Build from source
 
+The components of Gear Shell are currently scattered around different places:
+
+- https://github.com/subdirectory/subshell
+- https://github.com/btwiuse/apps
+- https://github.com/btwiuse/gear-js
+- https://github.com/btwiuse/k0s
+
+In the future they will be moved into the https://github.com/gearshell organization

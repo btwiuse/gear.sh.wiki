@@ -67,11 +67,13 @@ Example output:
 
 Each account has the `address` field along with some metadata attached under `meta`.
 
-`meta.source` is identifier of the wallet which includes the account.
+`meta.source` is identifier of the wallet which contains the account.
 
-`type` indicates the cryptographic signature scheme of the account. Possible values are:
+`meta.genesisHash` exists when the address is exclusively enabled on a specific network.
 
-- sr25519
+`type` indicates the cryptographic signature scheme of the account. Possible values include:
+
+- sr25519 (default)
 - ed25519
 - ethereum
 - ecdsa
@@ -121,19 +123,10 @@ Example output:
     "type": "sr25519"
   },
   {
-    "address": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y",
+    "address": "5DcXjSmY4pT4nvyqct9jM1KZH6vf14aZGFm6VhUcTQ5L3CV1",
     "meta": {
-      "genesisHash": null,
-      "name": "//Charlie",
-      "source": "polkadot-js"
-    },
-    "type": "sr25519"
-  },
-  {
-    "address": "5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy",
-    "meta": {
-      "genesisHash": null,
-      "name": "//Dave",
+      "genesisHash": "0x186defe95770157dffc41ae90fa409410e172a40d52eb22459e889f7b7a838b4",
+      "name": "VaraOnly",
       "source": "polkadot-js"
     },
     "type": "sr25519"

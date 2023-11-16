@@ -168,7 +168,7 @@ let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
 let { signer } = await web3FromAddress(ALICE);
 ```
 
-## Sign a transaction
+## Sign transaction
 
 Having obtained a signer object, you can pass it to `api.setSigner` to make it the default signer.
 

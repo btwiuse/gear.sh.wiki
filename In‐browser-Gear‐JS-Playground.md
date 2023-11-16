@@ -159,12 +159,14 @@ Example output:
 
 ```
 let unsub = await web3AccountsSubscribe((accounts)=>{
-  console.log(accounts.length)
+  console.log(JSON.stringify(accounts, null, "  "))
 })
 
 // call unsub to stop subscription
 // unsub()
 ```
+
+The output is similar to the `web3Accounts` example above. If you add a new account in your wallet the new output will be printed until `unsub()` is called.
 
 ## Get signer from wallet identifier
 

@@ -21,6 +21,8 @@ Now let's go to https://gear.sh/#/ts and give them a try:
 
 `web3Enable` initiates connection to all supported wallets and returns all connected wallets.
 
+`isWeb3Injected` becomes true when at least one wallet is connected.
+
 Currently these wallets are supported:
 
 - Polkadot.js Extension
@@ -29,7 +31,7 @@ Currently these wallets are supported:
 - Polymesh
 - ...
 
-In a real project, it is necessary to call it once before calling any of these functions:
+In a real project, it is necessary to call it once before you call any of these functions:
 
 - `web3Accounts`
 - `web3AccountsSubscribe`

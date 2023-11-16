@@ -11,11 +11,15 @@ import {
 } from "@polkadot/extension-dapp";
 ```
 
-Although these functions are not part of the @gear-js/api package, they are essential if your frontend app needs to sign transactions using an external wallet. Therefore, their usage will be covered here too, so that you'll learn how to integrate your app with a wallet regardless of the frontend framework you're using.
-
 Docs for the imports can be found at https://polkadot.js.org/docs/extension/
 
+Although these functions are not part of the @gear-js/api package, they are essential if your frontend app needs to sign transactions using an external wallet. Therefore, their usage will be covered here too, so that you'll learn how to integrate your app with a wallet regardless of the frontend framework you're using.
+
+The code snippets in the playground can be easily ported to run in a standalone web app by utilizing bundled polkadot.js packages: https://github.com/polkadot-js/build-bundle
+
 Now let's go to https://gear.sh/#/ts and give them a try:
+
+(the /ts path is used to distinguish from the original /js app from which this playground is forked. It doesn't support typescript execution yet)
 
 ## List wallets
 

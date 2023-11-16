@@ -23,13 +23,17 @@ Now let's go to https://gear.sh/#/ts and give them a try:
 
 `isWeb3Injected` becomes true when at least one wallet is connected.
 
-Currently these wallets are supported:
+Currently these wallets are automatically supported because they are compatible with `@polkadot/dapp-extension`:
 
 - Polkadot.js Extension
 - SubWallet
 - Talisman
 - Polymesh
 - ...
+
+Support for the following is planned in the future:
+- Metamask Snaps for polkadot (experimental)
+- WalletConnect
 
 In a real project, it is necessary to call it once before you call any of these functions:
 

@@ -230,7 +230,9 @@ let varaBlockHeight = await resp.json()
 console.log(varaBlockHeight)
 ```
 
-You'll likely encounter cross origin errors if the remote url doesn't allow requests from arbitrary origin, but https://github.com/justjavac/deno_deploy_cors_proxy is your friend
+You'll likely encounter cross origin errors if the remote url doesn't allow requests from arbitrary origin, but https://github.com/justjavac/deno_deploy_cors_proxy is your friend.
+
+I deployed the cors proxy to https://no-cors.deno.dev/ and it will be used in this page onward. You are encouraged to deploy your own if it gets suspended.
 
 Here is an example of fetching the content of a remote web page while bypassing the cors restriction by appending `https://no-cors.deno.dev/` to the resource url
 

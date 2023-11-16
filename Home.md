@@ -34,13 +34,14 @@ Gear Shell provides two ways to execute code snippets, each having their pros an
     - user experience easily affected by network latency
 
 
-## Build from source
+## Overview
 
 The components of Gear Shell are currently scattered around different places:
 
-- https://github.com/subdirectory/subshell Deno worker
-- https://github.com/btwiuse/apps Frontend
-- https://github.com/btwiuse/gear-js Deno port of the @gear-js/api package
-- https://github.com/btwiuse/k0s Deno worker registry
+- https://github.com/subdirectory/subshell Deno worker && signing bridge client (TypeScript)
+- https://github.com/subdirectory/deno Deno binary with some enhancements to REPL experience (Rust)
+- https://github.com/btwiuse/apps Frontend (TypeScript)
+- https://github.com/btwiuse/gear-js Deno port of the @gear-js/api package (TypeScript)
+- https://github.com/btwiuse/k0s Deno worker registry && remote signing bridge (Golang)
 
 In the future they will be moved into the https://github.com/gearshell organization

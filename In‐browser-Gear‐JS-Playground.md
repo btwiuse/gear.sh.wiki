@@ -32,7 +32,9 @@ Currently these wallets are automatically supported because they are compatible 
 - Polkadot.js Extension
 - SubWallet
 - Talisman
-- Polymesh
+- Polymesh Wallet
+- Nova Wallet
+- Parity Signer
 - ...
 
 Support for the following is planned in the future:

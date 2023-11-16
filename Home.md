@@ -11,7 +11,7 @@ The goal of this project is to make it easy for developers to
 
 It is intended to be used in a browser, so there is no need of installation.
 
-## Implementation
+## Features comparison
 
 Gear Shell provides two ways to execute code snippets, each having their pros and cons:
 

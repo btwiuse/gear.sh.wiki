@@ -242,7 +242,7 @@ let exampleHtml = await resp.text()
 console.log(exampleHtml)
 ```
 
-And here is a more practical example where the same technique is applied to download a smart contract wasm binary and accompanying metadata from github releases.
+And here is a more practical example where the same technique is applied to fetch a smart contract wasm binary and accompanying metadata from github releases.
 
 ```
 let metaResp = await fetch("https://no-cors.deno.dev/https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.meta.txt")
@@ -250,10 +250,12 @@ let metaResp = await fetch("https://no-cors.deno.dev/https://github.com/btwiuse/
 let metaText = await metaResp.text()
 
 console.log(`0x${metaText}`)
+```
 
+```
 let wasmResp = await fetch("https://no-cors.deno.dev/https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.opt.wasm")
 
-let wasmBuff = new Uint8Array(await wasmResp.arrayBuffer())
+let wasmBuff = await wasmResp.arrayBuffer()
 
-console.log(util.u8aToHex(wasmBuff))
+console.log(util.u8aToHex(new Uint8Array(wasmBuff)))
 ```

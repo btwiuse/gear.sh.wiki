@@ -1,7 +1,14 @@
 The in-browser playground is based on the Polkadot.js Apps implementation with the following imports added by default, making it possible to invoke signing requests from the execution context:
 
 ```
-import { web3Enable, isWeb3Injected, web3Accounts, web3FromAddress, web3FromSource } from "@polkadot/extension-dapp";
+import {
+  web3Enable,
+  isWeb3Injected,
+  web3Accounts,
+  web3AccountsSubscribe,
+  web3FromAddress,
+  web3FromSource
+} from "@polkadot/extension-dapp";
 ```
 
 Although these functions are not part of the @gear-js/api package, they are essential if your frontend app needs to sign transactions using an external wallet. Therefore, their usage will be covered here too, so that you'll learn how to integrate your app with a wallet regardless of the frontend framework you're using.
@@ -25,6 +32,7 @@ Currently these wallets are supported:
 In a real project, it is necessary to call it once before calling any of these functions:
 
 - `web3Accounts`
+- `web3AccountsSubscribe`
 - `web3FromAddress`
 - `web3FromSource`
 
@@ -141,6 +149,19 @@ Example output:
     "type": "ethereum"
   }
 ]
+```
+
+## Subscribe to account changes
+
+`web3AccountsSubscribe` takes a callback function that executes each time you add a new account or change your account name from your wallet.
+
+```
+let unsub = await web3AccountsSubscribe((accounts)=>{
+  console.log(accounts.length)
+})
+
+// call unsub to stop subscription
+// unsub()
 ```
 
 ## Get signer from wallet identifier

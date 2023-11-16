@@ -19,7 +19,7 @@ The code snippets in the playground can be easily ported to run in a standalone 
 
 Now let's go to https://gear.sh/#/ts and give them a try:
 
-(the /ts path is used to distinguish from the original /js app from which this playground is forked. It doesn't support typescript execution yet)
+(the /ts path is used to distinguish from the original /js app from which this playground is forked. TypeScript execution support has yet to be implemented)
 
 ## List wallets
 

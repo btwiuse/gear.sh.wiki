@@ -17,9 +17,7 @@ Although these functions are not part of the @gear-js/api package, they are esse
 
 The code snippets in the playground can be easily ported to run in a standalone web app by utilizing bundled polkadot.js packages: https://github.com/polkadot-js/build-bundle
 
-Now let's go to https://gear.sh/#/ts and give them a try:
-
-(the /ts path is used to distinguish from the original /js app from which this playground is forked. TypeScript execution support has yet to be implemented)
+Now let's go to https://gear.sh/#/playground and give them a try:
 
 ## List wallets
 

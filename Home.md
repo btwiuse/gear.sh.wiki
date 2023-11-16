@@ -1,1 +1,1 @@
-Welcome to the gear.sh wiki!
+Welcome to the [Gear Shell](https://gear.sh) wiki!

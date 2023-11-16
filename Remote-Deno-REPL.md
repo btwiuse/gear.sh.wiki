@@ -1,0 +1,1 @@
+The Remote Deno REPL allows you to run arbitrary TypeScript snippets in a remote deno sandbox environment, the implementation details are covered in the [Subshell README](https://github.com/subdirectory/subshell)

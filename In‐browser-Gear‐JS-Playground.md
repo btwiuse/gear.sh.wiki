@@ -154,27 +154,40 @@ Example output:
 
 `web3FromSource` takes a wallet identifier (aka "source"), and returns an [`InjectedExtension`](https://github.com/polkadot-js/extension/blob/master/packages/extension-inject/src/types.ts) object from it
 
+The `signer` field is an implementation of the [Signer](https://github.com/polkadot-js/api/blob/977eb3f9ecb8a2fb57b46b7da7f797b56a9e8bf2/packages/types/src/types/extrinsic.ts#L135-L150) interface
+
 ```
 let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
 
-let polkadotJS = await web3FromSource("polkadot-js")
-
-api.setSigner(polkadotJS.signer)
-
-await api.tx.system.remark("Hello").signAndSend(ALICE)
+let { signer } = await web3FromSource("polkadot-js")
 ```
 
 
 ## Get signer from address
 
-`web3FromSource` takes an address, and returns an [`InjectedExtension`](https://github.com/polkadot-js/extension/blob/master/packages/extension-inject/src/types.ts) object from it
+`web3FromAddress` takes an address, and returns an [`InjectedExtension`](https://github.com/polkadot-js/extension/blob/master/packages/extension-inject/src/types.ts) object from it
+
+The `signer` field is an implementation of the [Signer](https://github.com/polkadot-js/api/blob/977eb3f9ecb8a2fb57b46b7da7f797b56a9e8bf2/packages/types/src/types/extrinsic.ts#L135-L150) interface
 
 ```
 let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
 
-let alice = await web3FromAddress(ALICE)
+let { signer } = await web3FromAddress(ALICE);
+```
 
-api.setSigner(alice.signer)
+## Sign a transaction
 
-await api.tx.system.remark("Hello").signAndSend(ALICE)
+Having obtained a signer object, you can pass it to `api.setSigner` to make it the default signer.
+
+Construct a transaction then pass the signing address to the signAndSend method, you should see a pop-up signing requests from your wallet
+
+```
+let ALICE = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY';
+let { signer } = await web3FromAddress(ALICE);
+
+api.setSigner(signer);
+
+let tx = api.tx.system.remark("Hello");
+
+await tx.signAndSend(ALICE);
 ```

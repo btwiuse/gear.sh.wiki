@@ -1,19 +1,38 @@
 Welcome to the [Gear Shell](https://gear.sh) wiki!
 
-Gear Shell is based on Polkadot.js Apps and Subshell
+Gear Shell is a code snippet playground based on Polkadot.js Apps and Subshell
 
-## Goals
+## Design Goals
 
-The goals of this project is to make it easy for developers to experiment with the Gear-JS API.
+The goal of this project is to make it easy for developers to
+
+- experiment with the Gear-JS API
+- write scripts to interact with different wallets
+
+It is intended to be used in a browser, so there is no need of installation.
 
 ## Implementation
 
-Gear Shell provides two ways to execute code snippets:
+Gear Shell provides two ways to execute code snippets, each having their pros and cons:
 
 - In‐browser Gear‐JS Playground
   - link: https://gear.sh/#/playground
+  - pros:
+    - lightweight, no backend needed
+  - cons:
+    - unable to import packages
+    - no file system access
+    - limited network access due to cross origin policy
+
 - Remote Deno REPL
   - link: https://gear.sh/#/console
+  - pros:
+    - interactive REPL with tab completion
+    - import arbitrary package from an URL
+  - cons:
+    - resource heavy, relies on a backend worker
+    - user experience easily affected by network latency
+
 
 ## Build from source
 

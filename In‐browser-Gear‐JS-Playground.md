@@ -230,9 +230,9 @@ let varaBlockHeight = await resp.json()
 console.log(varaBlockHeight)
 ```
 
-You'll likely encounter cross origin errors with it if the remote url doesn't allow `*` origin, but https://github.com/justjavac/deno_deploy_cors_proxy is your friend
+You'll likely encounter cross origin errors if the remote url doesn't allow requests from arbitrary origin, but https://github.com/justjavac/deno_deploy_cors_proxy is your friend
 
-Here is an example of fetching the content of a remote web page while bypassing the cors restriction
+Here is an example of fetching the content of a remote web page while bypassing the cors restriction by appending `https://no-cors.deno.dev/` to the resource url
 
 ```
 let resp = await fetch("https://no-cors.deno.dev/https://example.com")
@@ -240,4 +240,20 @@ let resp = await fetch("https://no-cors.deno.dev/https://example.com")
 let exampleHtml = await resp.text()
 
 console.log(exampleHtml)
+```
+
+And here is a more practical example where the same technique is applied to download a smart contract wasm binary and accompanying metadata from github releases.
+
+```
+let metaResp = await fetch("https://no-cors.deno.dev/https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.meta.txt")
+
+let metaText = await metaResp.text()
+
+console.log(`0x${metaText}`)
+
+let wasmResp = await fetch("https://no-cors.deno.dev/https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.opt.wasm")
+
+let wasmBuff = new Uint8Array(await wasmResp.arrayBuffer())
+
+console.log(util.u8aToHex(wasmBuff))
 ```

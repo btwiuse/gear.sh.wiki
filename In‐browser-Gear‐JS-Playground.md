@@ -230,24 +230,28 @@ let varaBlockHeight = await resp.json()
 console.log(varaBlockHeight)
 ```
 
-You'll likely encounter cross origin errors if the remote url doesn't allow requests from arbitrary origin, but https://github.com/justjavac/deno_deploy_cors_proxy is your friend.
+You may likely encounter cross origin errors if the remote url doesn't allow requests from arbitrary origin, but Gear Shell automatically circumvents this problem by automatically prepending a [cors bypassing proxy](https://github.com/justjavac/deno_deploy_cors_proxy) to the target url.
 
-I deployed the cors proxy to https://no-cors.deno.dev/ and it will be used in this page onward. You are encouraged to deploy your own if it gets suspended.
-
-Here is an example of fetching the content of a remote web page while bypassing the cors restriction by appending `https://no-cors.deno.dev/` to the resource url
+The `fetch` function in the playground execution context is actually a wrapper around the original one:
 
 ```
-let resp = await fetch("https://no-cors.deno.dev/https://example.com")
+fetch: (url: string, init = {}) => fetch(`https://no-cors.deno.dev/${url}`, init)
+```
+
+Here is an example of fetching the content of a remote web page while bypassing the cors restriction automatically.
+
+```
+let resp = await fetch("https://example.com")
 
 let exampleHtml = await resp.text()
 
 console.log(exampleHtml)
 ```
 
-And here is a more practical example where the same technique is applied to fetch a smart contract wasm binary and accompanying metadata from github releases.
+And here is a more practical example fetching a smart contract wasm binary and its metadata from github releases.
 
 ```
-let metaResp = await fetch("https://no-cors.deno.dev/https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.meta.txt")
+let metaResp = await fetch("https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.meta.txt")
 
 let metaText = await metaResp.text()
 
@@ -255,7 +259,7 @@ console.log(`0x${metaText}`)
 ```
 
 ```
-let wasmResp = await fetch("https://no-cors.deno.dev/https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.opt.wasm")
+let wasmResp = await fetch("https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.opt.wasm")
 
 let wasmBuff = await wasmResp.arrayBuffer()
 
@@ -265,7 +269,7 @@ console.log(util.u8aToHex(new Uint8Array(wasmBuff)))
 ## Decode metadata
 
 ```
-let metaResp = await fetch("https://no-cors.deno.dev/https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.meta.txt")
+let metaResp = await fetch("https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.meta.txt")
 
 let metaText = await metaResp.text()
 
@@ -277,11 +281,11 @@ console.log(JSON.stringify(meta, null, "  "))
 ## Deploy program
 
 ```
-let metaResp = await fetch("https://no-cors.deno.dev/https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.meta.txt")
+let metaResp = await fetch("https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.meta.txt")
 let metaText = await metaResp.text()
 let meta = ProgramMetadata.from(`0x${metaText}`)
 
-let wasmResp = await fetch("https://no-cors.deno.dev/https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.opt.wasm")
+let wasmResp = await fetch("https://github.com/btwiuse/gurls/releases/download/v0.0.1/gurls.opt.wasm")
 let wasmBuff = await wasmResp.arrayBuffer()
 
 let program = {

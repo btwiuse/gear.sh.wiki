@@ -41,7 +41,7 @@ The components of Gear Shell are currently scattered around different places:
 - https://github.com/subdirectory/subshell Deno worker & signing bridge client (TypeScript)
 - https://github.com/subdirectory/deno Deno binary with some enhancements to REPL experience (Rust)
 - https://github.com/btwiuse/apps Frontend (TypeScript)
-- https://github.com/btwiuse/gear.sh Code snippets for the in-browser playground & this wiki (TypeScript)
+- https://github.com/btwiuse/gear.sh Code snippets for the in-browser playground & this wiki (JavaScript)
 - https://github.com/btwiuse/gear-js Deno port of the @gear-js/api package (TypeScript)
 - https://github.com/btwiuse/k0s Deno worker registry & remote signing bridge (Golang)
 

@@ -230,7 +230,7 @@ let varaBlockHeight = await resp.json()
 console.log(varaBlockHeight)
 ```
 
-You may likely encounter cross origin errors if the remote url doesn't allow requests from arbitrary origin, but Gear Shell automatically circumvents this problem by automatically prepending a [cors bypassing proxy](https://github.com/justjavac/deno_deploy_cors_proxy) to the target url.
+Cross origin errors may occur if the remote url doesn't allow requests from arbitrary origin, but Gear Shell automatically circumvents this problem for you by prepending a [cors bypassing proxy](https://github.com/justjavac/deno_deploy_cors_proxy) to the target url.
 
 The `fetch` function in the playground execution context is actually a wrapper around the original one:
 
